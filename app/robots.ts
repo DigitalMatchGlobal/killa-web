@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/tv/panel", "/tv/panel/"],
+      disallow: ["/tv/panel", "/tv/panel/", "/tv/r/"],
     },
     sitemap: `${origin}/sitemap.xml`,
   };

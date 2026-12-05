@@ -19,7 +19,7 @@ const supabaseHost = (() => {
 const nextConfig: NextConfig = {
   // Permite probar el servidor de desarrollo desde el iPhone en la misma red.
   // Para mostrarle la propuesta al cliente usamos igualmente el build de producción.
-  allowedDevOrigins: ["192.168.1.187", "192.168.1.215", "localhost", "127.0.0.1"],
+  allowedDevOrigins: ["192.168.1.187", "192.168.1.215", "192.168.1.234", "localhost", "127.0.0.1"],
   experimental: {
     serverActions: {
       /**
@@ -50,6 +50,10 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // El panel de publicidad vive en /tv/panel/comercial: los bloqueadores de
+      // anuncios bloquean las URLs con "publicidad". Esto rescata la dirección vieja.
+      { source: "/tv/panel/publicidad", destination: "/tv/panel/comercial", permanent: false },
+      { source: "/tv/panel/publicidad/:path*", destination: "/tv/panel/comercial/:path*", permanent: false },
       { source: "/internet-en-tu-casa", destination: "/?seccion=hogar", permanent: true },
       { source: "/servicios-empresariales", destination: "/?seccion=empresas", permanent: true },
       { source: "/quienes-somos", destination: "/?seccion=empresa", permanent: true },
@@ -69,6 +73,10 @@ const nextConfig: NextConfig = {
           },
         ]
       : [],
+    // Sólo cuando la app apunta al Supabase LOCAL (127.0.0.1): Next 16 bloquea
+    // por defecto optimizar imágenes de IPs privadas. En producción el host es
+    // el de Supabase y esto queda en `false`.
+    dangerouslyAllowLocalIP: supabaseHost === "127.0.0.1" || supabaseHost === "localhost",
   },
 };
 

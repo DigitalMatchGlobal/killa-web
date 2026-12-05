@@ -1103,3 +1103,62 @@ body {
   :root[data-theme="light"] .lunar-signature { opacity: 0 !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- maqueta de publicidad (sólo con ADS_DEMO; ver components/ads) ---------- */
+html[data-ads-hidden] [data-ad-slot] { display: none !important; }
+html[data-ads-outline] [data-ad-slot] {
+  outline: 2px dashed rgb(var(--cyan) / 0.8);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* ---------- colores de gráficos del panel comercial (validados: ver components/panel/ads/charts.tsx) ---------- */
+:root {
+  --viz-views: #1f9fd0;   /* vistas — oscuro */
+  --viz-clicks: #cc8a24;  /* clics — oscuro */
+  --viz-grid: rgb(var(--line) / 0.7);
+}
+:root[data-theme="light"] {
+  --viz-views: #0a85b0;
+  --viz-clicks: #c27a12;
+}
+
+/* ---------- reporte imprimible: siempre en "papel" (los valores del tema claro) ---------- */
+.report-paper {
+  --midnight: 244 248 252;
+  --night: 236 243 249;
+  --surface: 255 255 255;
+  --surface-2: 222 233 243;
+
+  --cyan: 0 130 163;
+  --cyan-bright: 0 112 156;
+  --cyan-deep: 0 102 145;
+  --sand: 151 116 54;
+  --moon-light: 255 247 216;
+  --moon-mid: 226 198 142;
+  --moon-shadow: 18 27 42;
+
+  --fg: 8 25 44;
+  --fg-muted: 65 87 111;
+  --fg-faint: 100 122 144;
+
+  --line: 202 217 230;
+  --line-strong: 151 177 200;
+  --viz-views: #0a85b0;
+  --viz-clicks: #c27a12;
+  color-scheme: light;
+  background: #fff;
+  color: rgb(var(--fg));
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .report-paper { box-shadow: none !important; border: 0 !important; }
+  .report-paper .card { break-inside: avoid; }
+}
+/* En el reporte va siempre la variante del logo para fondo claro. */
+.report-paper .tv-logo-symbol--dark,
+.report-paper .tv-logo-wordmark--dark { display: none !important; }
+.report-paper .tv-logo-symbol--light,
+.report-paper .tv-logo-wordmark--light { display: block !important; }

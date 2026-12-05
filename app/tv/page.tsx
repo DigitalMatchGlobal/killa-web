@@ -6,10 +6,14 @@ import {
   CalendarDays,
 } from "lucide-react";
 
+import { AdSlot } from "@/components/ads/ad-slot";
+import { SponsoredCard } from "@/components/ads/sponsored-card";
 import { ArticleCard } from "@/components/tv/article-card";
 import { TvFooter } from "@/components/tv/tv-footer";
 import { TvPublicHeader } from "@/components/tv/tv-public-header";
 import { formatCardDate } from "@/lib/editorial/format";
+import { adsDemoMode } from "@/lib/ads/flags";
+import { getLiveAds } from "@/lib/ads/queries";
 import { getCategories, getTvHomeData } from "@/lib/editorial/queries";
 import { bylineLabel, type Article } from "@/lib/editorial/types";
 
@@ -108,19 +112,27 @@ function SecondaryStory({ article }: { article: Article }) {
 }
 
 export default async function KillaTvPage() {
-  const [{ featured, latest }, categories] = await Promise.all([
+  const [{ featured, latest }, categories, ads] = await Promise.all([
     getTvHomeData({ latestLimit: 9 }),
     getCategories(),
+    getLiveAds(),
   ]);
 
   const coverStories = latest.items.slice(0, 2);
   const remainingStories = latest.items.slice(2);
+
+  const guide = adsDemoMode() === "guia";
+  const { A: adsA, B: adsB, C: adsC } = ads;
+  // ⚠ Con varias notas patrocinadas vigentes, por ahora sale la primera.
+  const sponsored = ads.D[0];
 
   return (
     <div className="min-h-screen bg-midnight text-fg">
       <TvPublicHeader categories={categories} isHome />
 
       <main>
+        <AdSlot slot="A" banners={adsA} band guide={guide} />
+
         <section className="shell py-7 sm:py-10">
           <div className="mb-5 flex items-center gap-3 border-b border-line pb-3">
             <span className="size-2 rounded-full bg-sand shadow-[0_0_12px_rgb(var(--sand)/0.55)]" aria-hidden />
@@ -205,9 +217,23 @@ export default async function KillaTvPage() {
                   </p>
                 ) : null}
               </div>
+              {adsB.length > 0 ? (
+                <div className="mt-4 border-t border-line pt-6">
+                  <AdSlot slot="B" banners={adsB} align="center" guide={guide} />
+                </div>
+              ) : null}
             </aside>
           </div>
         </section>
+
+        {/*
+          Computadora: C es una franja entre la portada y "Más publicaciones".
+          Celular: B ya cae debajo de la portada, y C pegado a B serían dos avisos
+          seguidos; por eso en celular C entra en la grilla, después de la 3.ª tarjeta.
+        */}
+        <div className="hidden md:block">
+          <AdSlot slot="C" banners={adsC} only="desktop" band guide={guide} />
+        </div>
 
         {remainingStories.length > 0 ? (
           <section className="shell border-t border-line py-10 sm:py-14">
@@ -227,7 +253,19 @@ export default async function KillaTvPage() {
             <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {remainingStories.map((article) => (
                 <ArticleCard key={article.id} article={article} />
-              ))}
+              )).flatMap((card, i) =>
+                // La nota patrocinada entra como segunda tarjeta de la grilla.
+                i === 1 && sponsored
+                  ? [card, <SponsoredCard key="sponsored" banner={sponsored} />]
+                  : i === 2 && adsC.length > 0
+                    ? [
+                        card,
+                        <div key="ad-c-mobile" className="col-span-full py-2 md:hidden">
+                          <AdSlot slot="C" banners={adsC} only="mobile" guide={guide} />
+                        </div>,
+                      ]
+                    : [card],
+              )}
             </div>
             {latest.total > latest.items.length ? (
               <div className="mt-8 flex justify-center">

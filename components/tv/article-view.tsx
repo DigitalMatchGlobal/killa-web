@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { CalendarDays, PenLine } from "lucide-react";
 
+import { AdSlot } from "@/components/ads/ad-slot";
+import type { AdBanner } from "@/lib/ads/types";
 import { formatArticleDate } from "@/lib/editorial/format";
 import { bylineLabel, type Article } from "@/lib/editorial/types";
 import { site } from "@/lib/site";
@@ -21,10 +23,16 @@ import { sharePillClass } from "./share-pill";
 export function ArticleView({
   article,
   isPreview = false,
+  towerAds = [],
+  adsGuide = false,
 }: {
   article: Article;
   isPreview?: boolean;
+  /** Espacio E (torre). La vista previa del panel nunca muestra publicidad. */
+  towerAds?: AdBanner[];
+  adsGuide?: boolean;
 }) {
+  const showTower = !isPreview && towerAds.length > 0;
   const canonicalPath = `/tv/noticias/${article.slug}`;
   const canonicalUrl = `${site.url}${canonicalPath}`;
   const encodedUrl = encodeURIComponent(canonicalUrl);
@@ -126,13 +134,36 @@ export function ArticleView({
           recuperarlo porque `body` tiene `overflow-x: hidden`.
           `npm run test:desbordes` vigila que no vuelva a pasar.
         */}
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div
+          className={
+            showTower
+              ? "mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"
+              : "mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto]"
+          }
+        >
           <div className="min-w-0 max-w-[68ch]">
             <MarkdownContent body={article.body} />
+            {showTower ? (
+              // Celular: la torre baja como 300×250 al final del cuerpo, antes de compartir.
+              <AdSlot
+                slot="E"
+                banners={towerAds}
+                only="mobile"
+                page="article"
+                breakpoint="lg"
+                guide={adsGuide}
+                className="mt-10 border-t border-line pt-8"
+              />
+            ) : null}
           </div>
 
           {isPreview ? null : (
-            <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
+            // Con torre, el aside se estira al alto del cuerpo (sin `self-start`)
+            // y lo que queda fijo es sólo la torre, debajo de "Compartir": torre +
+            // compartir juntos miden ~950 px y no entran en una pantalla de notebook.
+            <aside
+              className={showTower ? "min-w-0" : "min-w-0 lg:sticky lg:top-6 lg:self-start"}
+            >
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-fg-faint">
                 Compartir nota
               </p>
@@ -152,6 +183,18 @@ export function ArticleView({
                 ))}
                 <CopyLinkButton url={canonicalUrl} />
               </div>
+              {showTower ? (
+                <div className="mt-10 hidden lg:sticky lg:top-[8.25rem] lg:block">
+                  <AdSlot
+                    slot="E"
+                    banners={towerAds}
+                    only="desktop"
+                    page="article"
+                    breakpoint="lg"
+                    guide={adsGuide}
+                  />
+                </div>
+              ) : null}
             </aside>
           )}
         </div>
