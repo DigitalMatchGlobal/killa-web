@@ -2,9 +2,8 @@
 -- Publicidad de Killa TV — espacios, banners y clics por día
 -- Spec: docs/PUBLICIDAD-ANALITICA-SEO.md (§3–§7, §12)
 --
--- ⚠ Aplicada SOLO en el stack local mientras se diseña. NO aplicar en
---   producción sin revisión: el sitio público tolera que estas tablas no
---   existan (sin tablas = sin publicidad).
+-- Revisada para producción el 2026-12-05 (PR #14). El sitio público tolera
+-- que estas tablas no existan (sin tablas = sin publicidad).
 --
 -- Idempotente, como el resto de las migraciones del repo.
 -- =====================================================================

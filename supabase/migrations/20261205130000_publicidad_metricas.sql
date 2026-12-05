@@ -2,7 +2,7 @@
 -- Publicidad de Killa TV — métricas: vistas y clics por hora, dispositivo
 -- y página. Reemplaza a `ad_click_daily` (que sólo contaba clics por día).
 --
--- ⚠ Igual que 20261205120000: aplicada SOLO en el stack local.
+-- Revisada para producción el 2026-12-05 (PR #14), junto con 20261205120000.
 --
 -- Qué se guarda: CONTADORES agregados por banner × día × hora × dispositivo ×
 -- página. Ni IP, ni identificador de visitante, ni cookies: no hay datos
