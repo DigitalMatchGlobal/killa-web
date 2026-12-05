@@ -95,10 +95,10 @@ export function ArticleView({
             </span>
           ) : null}
           {publishedLabel ? (
-            <span className="inline-flex items-center gap-2">
+            <time dateTime={article.publishedAt ?? undefined} className="inline-flex items-center gap-2">
               <CalendarDays size={14} aria-hidden />
               {publishedLabel}
-            </span>
+            </time>
           ) : (
             <span className="inline-flex items-center gap-2 text-sand">
               <CalendarDays size={14} aria-hidden />
@@ -175,13 +175,16 @@ export function ArticleView({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Compartir en ${nombre}`}
+                    data-ga-event="share"
+                    data-ga-method={nombre}
+                    data-ga-item={article.slug}
                     className={`${sharePillClass} ${tinte}`}
                   >
                     <Icono />
                     {nombre}
                   </a>
                 ))}
-                <CopyLinkButton url={canonicalUrl} />
+                <CopyLinkButton url={canonicalUrl} gaItem={article.slug} />
               </div>
               {showTower ? (
                 <div className="mt-10 hidden lg:sticky lg:top-[8.25rem] lg:block">

@@ -47,6 +47,9 @@ export function SponsoredCard({ banner }: { banner: AdBanner }) {
     >
       <a
         href={`${banner.href}?p=home`}
+        data-ga-event="ad_click"
+        data-ga-slot="D"
+        data-ga-advertiser={banner.advertiser}
         target="_blank"
         rel="sponsored noopener noreferrer"
         className="block h-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sand"

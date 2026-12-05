@@ -14,21 +14,25 @@ import { TvPublicHeader } from "@/components/tv/tv-public-header";
 import { formatCardDate } from "@/lib/editorial/format";
 import { adsDemoMode } from "@/lib/ads/flags";
 import { getLiveAds } from "@/lib/ads/queries";
+import { JsonLd } from "@/components/seo/json-ld";
+import { rssAlternate } from "@/lib/seo/feed";
+import { tvOrganization, tvWebSite } from "@/lib/seo/structured-data";
 import { getCategories, getTvHomeData } from "@/lib/editorial/queries";
 import { bylineLabel, type Article } from "@/lib/editorial/types";
 
+const description =
+  "Noticias de Cafayate, Cachi, San Carlos, Santa María y todo el Valle Calchaquí: actualidad, deportes, turismo y cultura del NOA.";
+
 export const metadata: Metadata = {
-  title: "Killa TV – El Canal Oficial del Valle Calchaquí",
-  description:
-    "Noticias, deporte y turismo del Valle Calchaquí y todo el NOA.",
-  alternates: { canonical: "/tv" },
+  title: { absolute: "Killa TV – El Canal Oficial del Valle Calchaquí" },
+  description,
+  alternates: { canonical: "/tv", types: rssAlternate },
   openGraph: {
     type: "website",
     locale: "es_AR",
     url: "/tv",
     title: "Killa TV – El Canal Oficial del Valle Calchaquí",
-    description:
-      "Noticias, deporte y turismo del Valle Calchaquí y todo el NOA.",
+    description,
     images: [
       {
         url: "/og-tv.png?v=20260917",
@@ -41,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Killa TV – El Canal Oficial del Valle Calchaquí",
-    description:
-      "Noticias, deporte y turismo del Valle Calchaquí y todo el NOA.",
+    description,
     images: ["/og-tv.png?v=20260917"],
   },
 };
@@ -128,6 +131,7 @@ export default async function KillaTvPage() {
 
   return (
     <div className="min-h-screen bg-midnight text-fg">
+      <JsonLd data={[tvOrganization(), tvWebSite()]} />
       <TvPublicHeader categories={categories} isHome />
 
       <main>

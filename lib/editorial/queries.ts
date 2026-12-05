@@ -160,6 +160,36 @@ export async function getLatestArticles(
   return paginate(items, count ?? items.length, page, pageSize);
 }
 
+/**
+ * Las últimas publicadas por FECHA (sin mirar la prioridad editorial). Es lo
+ * que necesitan el feed RSS y `llms.txt`: ahí "último" quiere decir "más nuevo".
+ * Si la base falla, devuelve vacío: un feed vacío no rompe a nadie.
+ */
+export async function getRecentArticles(limit = 30): Promise<Article[]> {
+  if (!hasSupabaseConfig()) {
+    warnFallback("getRecentArticles");
+    return [...fallbackArticles]
+      .filter((a) => a.publishedAt)
+      .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
+      .slice(0, limit);
+  }
+
+  const supabase = createSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("articles")
+    .select(ARTICLE_COLUMNS)
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .order("id", { ascending: true })
+    .limit(limit);
+
+  if (error) {
+    console.error("getRecentArticles", error.message);
+    return [];
+  }
+  return (data ?? []).map((row) => mapArticle(row as unknown as ArticleRow, supabaseUrl()));
+}
+
 /** Una nota pública por slug. Devuelve null si no existe o no está publicada. */
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   if (!hasSupabaseConfig()) {

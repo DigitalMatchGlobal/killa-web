@@ -7,7 +7,7 @@ import { MandatoryPasswordChangeForm } from "@/components/panel/mandatory-passwo
 import { requireEditorialStaff } from "@/lib/editorial/auth";
 
 export const metadata: Metadata = {
-  title: "Elegir contraseña definitiva — Killa TV",
+  title: "Elegir contraseña definitiva",
   robots: { index: false, follow: false },
 };
 
