@@ -126,8 +126,8 @@ export default async function KillaTvPage() {
 
   const guide = adsDemoMode() === "guia";
   const { A: adsA, B: adsB, C: adsC } = ads;
-  // ⚠ Con varias notas patrocinadas vigentes, por ahora sale la primera.
-  const sponsored = ads.D[0];
+  // Se pasan todas las del espacio D: la tarjeta elige las vigentes y rota.
+  const sponsored = ads.D;
 
   return (
     <div className="min-h-screen bg-midnight text-fg">
@@ -259,8 +259,8 @@ export default async function KillaTvPage() {
                 <ArticleCard key={article.id} article={article} />
               )).flatMap((card, i) =>
                 // La nota patrocinada entra como segunda tarjeta de la grilla.
-                i === 1 && sponsored
-                  ? [card, <SponsoredCard key="sponsored" banner={sponsored} />]
+                i === 1 && sponsored.length > 0
+                  ? [card, <SponsoredCard key="sponsored" banners={sponsored} />]
                   : i === 2 && adsC.length > 0
                     ? [
                         card,
