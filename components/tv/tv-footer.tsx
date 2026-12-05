@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 
 import { AdsDemoPanel } from "@/components/ads/ads-demo-panel";
+import { AnalyticsNotice } from "@/components/analytics/analytics-notice";
 import { adsDemoMode } from "@/lib/ads/flags";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { PoweredBy } from "@/components/brand/powered-by";
@@ -62,16 +63,21 @@ export function TvFooter() {
           </div>
 
           <div className="mt-10 flex flex-col gap-4 border-t border-line pt-5 text-xs text-fg-faint sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Killa TV · Norte argentino</p>
+            <div className="grid gap-1.5">
+              <p>© 2026 Killa TV · Norte argentino</p>
+              <AnalyticsNotice className="text-fg-faint/70" />
+            </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <PoweredBy accent="sand" compact />
-              <Link
+              {/* <a> y no <Link>: recarga la página, así el panel nunca queda con
+                  Google Analytics cargado (ver components/analytics). */}
+              <a
                 href="/tv/panel"
                 className="text-[0.62rem] uppercase tracking-[0.12em] text-fg-faint/45 transition-colors hover:text-fg-muted"
                 rel="nofollow"
               >
                 Administración
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -219,6 +219,9 @@ function Rotator({
             <a
               key={banner.id}
               href={`${banner.href}?p=${page}`}
+              data-ga-event="ad_click"
+              data-ga-slot={slot}
+              data-ga-advertiser={banner.advertiser}
               target="_blank"
               rel="sponsored noopener noreferrer"
               tabIndex={isActive ? 0 : -1}

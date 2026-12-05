@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { gaId } from "@/lib/analytics";
 import { publicSiteUrl } from "@/lib/public-url";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -92,6 +94,7 @@ const themeScript = `
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const ga = gaId();
   return (
     <html
       lang="es-AR"
@@ -114,7 +117,10 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {ga ? <GoogleAnalytics id={ga} /> : null}
+      </body>
     </html>
   );
 }

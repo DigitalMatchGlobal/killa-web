@@ -1,4 +1,6 @@
 import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/seo/json-ld";
+import { killaOrganization } from "@/lib/seo/structured-data";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 import { About } from "@/components/sections/about";
@@ -20,6 +22,7 @@ export default function Home() {
       <RevealOnScroll />
       <ViewportHeightSync />
       <SmoothScroll />
+      <JsonLd data={killaOrganization()} />
       <Header />
       <main>
         <Hero />

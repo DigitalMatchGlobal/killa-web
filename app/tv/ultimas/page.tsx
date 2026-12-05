@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { rssAlternate } from "@/lib/seo/feed";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -21,9 +23,9 @@ export const revalidate = 300;
 const PAGE_SIZE = 12;
 
 export const metadata: Metadata = {
-  title: "Todas las noticias · Killa TV",
+  title: "Todas las noticias",
   description: "Todas las noticias publicadas en Killa TV: Valle Calchaquí y todo el NOA.",
-  alternates: { canonical: "/tv/ultimas" },
+  alternates: { canonical: "/tv/ultimas", types: rssAlternate },
   openGraph: {
     type: "website",
     url: "/tv/ultimas",

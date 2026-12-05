@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
+import { AnalyticsNotice } from "@/components/analytics/analytics-notice";
 import { PoweredBy } from "@/components/brand/powered-by";
 import { navLinks, offices, site, whatsappLink } from "@/lib/site";
 
@@ -120,6 +121,7 @@ export function Contact() {
               © {new Date().getFullYear()} {site.legalName}
             </p>
             <p className="font-mono">Jujuy · Salta · Tucumán · Catamarca, Argentina</p>
+            <AnalyticsNotice className="max-w-md opacity-80" />
           </div>
           <PoweredBy compact />
         </div>

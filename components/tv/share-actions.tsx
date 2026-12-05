@@ -5,7 +5,7 @@ import { Check, Copy } from "lucide-react";
 
 import { sharePillClass } from "./share-pill";
 
-export function CopyLinkButton({ url }: { url: string }) {
+export function CopyLinkButton({ url, gaItem }: { url: string; gaItem?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -33,6 +33,9 @@ export function CopyLinkButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={copy}
+      data-ga-event={gaItem ? "share" : undefined}
+      data-ga-method="Copiar enlace"
+      data-ga-item={gaItem}
       className={`${sharePillClass} hover:border-cyan/60 hover:text-fg`}
       aria-live="polite"
     >

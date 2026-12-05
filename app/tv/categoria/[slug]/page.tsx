@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { rssAlternate } from "@/lib/seo/feed";
+import { categoryDescription } from "@/lib/seo/sections";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -98,15 +101,16 @@ export async function generateMetadata({
   const category = await findCategory(slug);
   if (!category) return {};
 
+  const description = categoryDescription(category.slug, category.name);
   return {
-    title: `${category.name} · Killa TV`,
-    description: `Noticias de ${category.name} en Killa TV.`,
-    alternates: { canonical: `/tv/categoria/${category.slug}` },
+    title: category.name,
+    description,
+    alternates: { canonical: `/tv/categoria/${category.slug}`, types: rssAlternate },
     openGraph: {
       type: "website",
       url: `/tv/categoria/${category.slug}`,
       title: `${category.name} · Killa TV`,
-      description: `Noticias de ${category.name} en Killa TV.`,
+      description,
       images: [{ url: "/og-tv.png?v=20260917", alt: "Killa TV — El Canal Oficial del Valle Calchaquí" }],
     },
   };
