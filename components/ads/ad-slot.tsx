@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 
 import { AD_SLOT_SPECS, type AdBanner, type AdSlotId } from "@/lib/ads/types";
+import { useLiveBanners, useRotation } from "./rotation";
 import { recordAdView } from "@/lib/ads/view-queue";
 
 /**
@@ -24,16 +25,10 @@ import { recordAdView } from "@/lib/ads/view-queue";
  * optimizador de Next. Es la excepción deliberada de la spec §6.
  */
 
-const ROTATE_MS = 10_000;
-
 const SHOW = {
   md: { desktop: "hidden md:block", mobile: "md:hidden" },
   lg: { desktop: "hidden lg:block", mobile: "lg:hidden" },
 } as const;
-
-function isLive(b: AdBanner, now: number) {
-  return Date.parse(b.startsAt) <= now && now < Date.parse(b.endsAt);
-}
 
 export function AdSlot({
   slot,
@@ -65,13 +60,7 @@ export function AdSlot({
   guide?: boolean;
   className?: string;
 }) {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setNow(Date.now()));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  const live = useMemo(() => (now === null ? banners : banners.filter((b) => isLive(b, now))), [banners, now]);
+  const live = useLiveBanners(banners);
   const spec = AD_SLOT_SPECS[slot];
   const withMobile = useMemo(() => live.filter((b) => b.srcMobile), [live]);
 
@@ -129,27 +118,9 @@ function Rotator({
   const spec = AD_SLOT_SPECS[slot];
   const size = mode === "mobile" && spec.mobile ? spec.mobile : spec.desktop;
 
-  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
-
-  // Uno al azar por carga de página, parejo entre los vigentes.
-  useEffect(() => {
-    if (banners.length < 2) return;
-    const frame = requestAnimationFrame(() => setIndex(Math.floor(Math.random() * banners.length)));
-    return () => cancelAnimationFrame(frame);
-  }, [banners.length]);
-
-  useEffect(() => {
-    if (banners.length < 2 || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (document.visibilityState === "visible") setIndex((i) => (i + 1) % banners.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(id);
-  }, [banners.length, paused]);
-
-  const current = index % banners.length;
+  const current = useRotation(banners.length, paused);
   const active = banners[current];
 
   // Vista = el banner activo estuvo ≥ 50 % visible durante 1 s (criterio IAB).

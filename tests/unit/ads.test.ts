@@ -52,3 +52,13 @@ describe("métricas", () => {
     expect(fmtPct(0.0115, 2)).toBe("1,15 %");
   });
 });
+
+describe("vigencia en el navegador (nota patrocinada y espacios rotativos)", () => {
+  it("muestra sólo las que ya empezaron y todavía no vencieron", async () => {
+    const { isLive } = await import("@/components/ads/rotation");
+    const now = Date.parse("2026-12-05T12:00:00Z");
+    expect(isLive({ startsAt: "2026-12-01T00:00:00Z", endsAt: "2026-12-31T00:00:00Z" }, now)).toBe(true);
+    expect(isLive({ startsAt: "2026-12-10T00:00:00Z", endsAt: "2026-12-31T00:00:00Z" }, now)).toBe(false);
+    expect(isLive({ startsAt: "2026-11-01T00:00:00Z", endsAt: "2026-12-05T12:00:00Z" }, now)).toBe(false);
+  });
+});
