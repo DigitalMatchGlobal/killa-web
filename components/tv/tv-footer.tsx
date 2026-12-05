@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 
+import { AdsDemoPanel } from "@/components/ads/ads-demo-panel";
+import { adsDemoMode } from "@/lib/ads/flags";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { PoweredBy } from "@/components/brand/powered-by";
 import { TvLogo } from "@/components/tv/tv-logo";
@@ -11,6 +13,7 @@ const youtubeLive = "https://www.youtube.com/@killatvok/streams";
 export function TvFooter() {
   return (
     <>
+      {adsDemoMode() !== "off" ? <AdsDemoPanel /> : null}
       <footer className="border-t border-line bg-night/55">
         <div className="shell py-10 sm:py-12">
           <div className="grid gap-9 sm:grid-cols-[minmax(0,1.35fr)_minmax(10rem,0.65fr)] lg:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(10rem,0.55fr))]">

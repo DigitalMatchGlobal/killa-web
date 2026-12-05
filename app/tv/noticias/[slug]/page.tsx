@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticleCard } from "@/components/tv/article-card";
+import { adsDemoMode } from "@/lib/ads/flags";
+import { getLiveAds } from "@/lib/ads/queries";
 import { ArticleView } from "@/components/tv/article-view";
 import { TvFooter } from "@/components/tv/tv-footer";
 import { TvPublicHeader } from "@/components/tv/tv-public-header";
@@ -80,9 +82,10 @@ export default async function TvNewsDetail({
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
-  const [related, categories] = await Promise.all([
+  const [related, categories, ads] = await Promise.all([
     getLatestArticles({ pageSize: 3, excludeId: article.id }),
     getCategories(),
+    getLiveAds(),
   ]);
 
   return (
@@ -90,7 +93,7 @@ export default async function TvNewsDetail({
       <TvPublicHeader categories={categories} activeCategory={article.category.slug} />
 
       <main>
-        <ArticleView article={article} />
+        <ArticleView article={article} towerAds={ads.E} adsGuide={adsDemoMode() === "guia"} />
         {related.items.length > 0 ? (
           <section className="border-t border-line bg-night/35">
             <div className="shell py-10 sm:py-14">

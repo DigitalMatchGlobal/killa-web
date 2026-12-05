@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 
+import { ThemeScript } from "@/components/layout/theme-script";
 import { publicSiteUrl } from "@/lib/public-url";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -99,7 +100,7 @@ export default function RootLayout({
     >
       <head>
         {/* Se ejecuta antes del primer render para evitar un destello del tema incorrecto. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript code={themeScript} />
         {/*
           Sin JavaScript no corre el IntersectionObserver que revela las
           secciones, así que el contenido quedaría invisible. Esto lo devuelve

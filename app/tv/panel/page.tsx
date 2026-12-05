@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import { Archive, ArrowLeft, ArrowRight, Edit3, Eye, FileText, Plus, Star, User, Users, X } from "lucide-react";
+import { Archive, ArrowLeft, ArrowRight, Edit3, Eye, FileText, Megaphone, Plus, Star, User, Users, X } from "lucide-react";
 
 import { PanelHeader } from "@/components/panel/panel-header";
 import { PanelFilterBar } from "@/components/panel/panel-filter-bar";
@@ -94,6 +94,10 @@ export default async function EditorialPanelPage({
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+            <Link href="/tv/panel/comercial" className="btn btn-ghost">
+              <Megaphone size={17} aria-hidden />
+              Publicidad
+            </Link>
             {profile.role === "admin" && (
               <Link href="/tv/panel/equipo" className="btn btn-ghost">
                 <Users size={17} aria-hidden />
