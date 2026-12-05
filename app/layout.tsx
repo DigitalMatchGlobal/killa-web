@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import localFont from "next/font/local";
 
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { ThemeScript } from "@/components/layout/theme-script";
@@ -12,25 +12,34 @@ import "./globals.css";
  * Sora para títulos (geométrica, aperturas cerradas, aguanta tamaños grandes),
  * Inter para lectura y JetBrains Mono para las etiquetas técnicas: los nombres
  * de localidad del mapa, los eyebrows y los datos de red.
+ *
+ * Las tres van GUARDADAS en el repo (`app/fonts`, subconjunto latino, versión
+ * variable) y no con `next/font/google`: esa opción las baja de Google en cada
+ * build, y Google a veces responde una URL sin extensión que Next no sabe leer
+ * ("Cannot read properties of null (reading '1')" en `loader.js`). Eso rompió
+ * el deploy de producción del 2026-12-05. Origen y licencia en app/fonts/README.md.
  */
-const sora = Sora({
+const sora = localFont({
+  src: "./fonts/sora-latin-var.woff2",
   variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "100 800",
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin-var.woff2",
   variable: "--font-mono-brand",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "100 800",
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
 
 const title = "Killa Comunicaciones — Internet, tecnología y medios en el norte";
