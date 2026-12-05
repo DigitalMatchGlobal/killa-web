@@ -5,7 +5,8 @@ import type { Metadata } from "next";
  * del título (las del sitio institucional siguen con "· Killa").
  */
 export const metadata: Metadata = {
-  title: { default: "Killa TV – El Canal Oficial del Valle Calchaquí", template: "%s · Killa TV" },
+  // `absolute`: el título por defecto no hereda el "· Killa" del sitio institucional.
+  title: { absolute: "Killa TV – El Canal Oficial del Valle Calchaquí", template: "%s · Killa TV" },
 };
 
 export default function TvLayout({ children }: { children: React.ReactNode }) {

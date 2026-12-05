@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: { absolute: "Panel · Killa TV", template: "%s · Killa TV" },
   // Ninguna pantalla del panel se indexa.
   robots: { index: false, follow: false },
 };
