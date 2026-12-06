@@ -7,7 +7,7 @@
  * público. Si cambia un tamaño, cambia acá y en ningún otro lado.
  */
 
-export const AD_SLOT_IDS = ["A", "B", "C", "D", "E"] as const;
+export const AD_SLOT_IDS = ["A", "B", "C", "D", "E", "F"] as const;
 export type AdSlotId = (typeof AD_SLOT_IDS)[number];
 
 export function isAdSlotId(value: unknown): value is AdSlotId {
@@ -78,6 +78,15 @@ export const AD_SLOT_SPECS: Record<AdSlotId, AdSlotSpec> = {
     mobile: { width: 300, height: 250 },
     mobileNote: "Sin versión mobile no se muestra en mobile.",
   },
+  F: {
+    id: "F",
+    name: "Dentro de la nota",
+    where: "Notas · entre los párrafos",
+    mobileWhere: "Notas · entre los párrafos",
+    desktop: { width: 300, height: 250 },
+    mobile: null,
+    mobileNote: "Misma pieza en desktop y mobile (la misma medida que el Lateral).",
+  },
 };
 
 /** Tolerancia de proporción al subir (2 %). */
@@ -122,7 +131,7 @@ export type AdBanner = {
 
 export type AdsBySlot = Record<AdSlotId, AdBanner[]>;
 
-export const emptyAdsBySlot = (): AdsBySlot => ({ A: [], B: [], C: [], D: [], E: [] });
+export const emptyAdsBySlot = (): AdsBySlot => ({ A: [], B: [], C: [], D: [], E: [], F: [] });
 
 /** Estado que ve el panel (deriva de status + fechas). */
 export type AdLifecycle = "active" | "scheduled" | "expired" | "paused";

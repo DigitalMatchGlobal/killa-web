@@ -6,7 +6,7 @@ import { lightFor } from "@/lib/ads/diagnosis";
 import type { GlossaryTerm } from "@/lib/ads/glossary";
 import type { PanelAdBanner } from "@/lib/ads/panel";
 import { PERIODS, type Dashboard } from "@/lib/ads/stats";
-import { AD_SLOT_SPECS } from "@/lib/ads/types";
+import { AD_SLOT_IDS, AD_SLOT_SPECS } from "@/lib/ads/types";
 
 import { fmtCompact, fmtNum, fmtPct } from "@/lib/ads/format";
 
@@ -133,7 +133,7 @@ export function DashboardView({ dash, banners, freeSlots }: { dash: Dashboard; b
           icon={Megaphone}
           label="Campañas activas"
           value={String(active)}
-          delta={<span className="text-xs text-fg-faint">{freeSlots}/5 espacios con disponibilidad</span>}
+          delta={<span className="text-xs text-fg-faint">{freeSlots}/{AD_SLOT_IDS.length} espacios con disponibilidad</span>}
         />
       </section>
 

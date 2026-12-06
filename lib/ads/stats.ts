@@ -284,7 +284,7 @@ function buildInsights(input: {
     const i = first.load.slice(occ.back).findIndex((n) => n < first.max);
     out.push({
       tone: "neutral",
-      title: `Disponibilidad: ${free.length}/5 espacios`,
+      title: `Disponibilidad: ${free.length}/${AD_SLOT_IDS.length} espacios`,
       body: `${first.name} libre desde el ${dateFmt.format(new Date(Date.now() + i * DAY))}`,
     });
   }

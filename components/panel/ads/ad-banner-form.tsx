@@ -240,7 +240,7 @@ export function AdBannerForm({ initial }: { initial?: AdFormInitial }) {
         {/* 1. Espacio */}
         <section>
           <h2 className="font-display text-lg font-semibold">Espacio</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {AD_SLOT_IDS.map((s) => {
               const sp = AD_SLOT_SPECS[s];
               return (

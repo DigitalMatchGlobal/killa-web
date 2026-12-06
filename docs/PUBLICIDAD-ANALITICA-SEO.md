@@ -2,7 +2,7 @@
 
 **Definido:** 2026-12-05 (a partir de la conversación con Nico del 26–28/11/2026)
 **Estado:** especificación aprobada en lo conversado, **sin implementar**. Nada de esto existe aún en el código.
-**Maqueta visual:** home de Killa TV con los 5 espacios marcados (artifact privado, ver §12).
+**Maqueta visual:** home de Killa TV con los espacios marcados (artifact privado, ver §12).
 
 Este documento define **qué se va a construir y cómo debe comportarse**. Lo comercial
 (precio, plazos, pagos, promesas) vive aparte, en el doc interno
@@ -38,7 +38,7 @@ corren en paralelo, con la analítica primero.
 | Páginas públicas | Caché de 5 min (`revalidate = 300`) + `revalidatePath` al publicar desde el panel. |
 | Subida de imágenes | Bucket de Storage, nombre con uuid, `upsert: false`, `cacheControl: 31536000`. |
 
-## 3. Los 5 espacios publicitarios
+## 3. Los 6 espacios publicitarios
 
 Medidas en píxeles. El detalle visual está en la maqueta.
 
@@ -49,11 +49,12 @@ Medidas en píxeles. El detalle visual está en la maqueta.
 | **C · Entre secciones** | Franja entre la portada y "Más publicaciones" | 970×90 | 320×100 |
 | **D · Nota patrocinada** | Tarjeta en la grilla de "Más publicaciones" + página propia | misma medida que una tarjeta de nota | igual |
 | **E · Torre** | Página de cada nota, **columna derecha** (no del lado donde empieza el texto) | 300×600 | ⚠ 300×250 al final del cuerpo, antes de compartir |
+| **F · Dentro de la nota** | Entre los párrafos de la nota: después del 3.º (notas de 5+ párrafos) y, en notas de 10+, también después del 8.º | 300×250 | igual (misma pieza), centrado |
 
 - ✅ Nico: la torre va a la **derecha** de la nota. Las medidas las fijamos nosotros.
 - ✅ Nico: su diseñador arma los banners → hace falta una **hoja de medidas** (§10).
 - ⚠ Dónde aparece A en otras páginas (categorías, `/tv/ultimas`): propongo que A también salga ahí; B y C solo en la portada.
-- ❓ "También otra entre comentarios": las notas **no tienen comentarios**. Si Nico quiso decir *entre párrafos* de la nota, sería un 6.º espacio (F, ⚠ después del 3.er párrafo). **No entra hasta que lo confirme.**
+- ✅ **F · Dentro de la nota (2026-12-06, PR de carrusel + espacio F).** Nace del "también otra entre comentarios" de Nico (las notas no tienen comentarios: era *entre párrafos*). Menos denso que un diario nacional a propósito: el tiempo de lectura es parte de lo que se vende. Sólo cuenta párrafos del primer nivel (nunca cae dentro de una lista o una cita) y el segundo hueco arranca en otro anunciante que el primero. Compartido, hasta 3. ⚠ **Precio a definir con Nico: no está dentro de los ARS 450k.** Regla en `lib/ads/in-article.ts`.
 - ⚠ Hoy la nota tiene el layout `[contenido | aside de compartir]` en pantallas grandes. La torre va en esa misma columna derecha (arriba de las acciones de compartir, `sticky`). Hay que ajustar `article-view.tsx`.
 
 ## 4. Comportamiento esperado de los banners
@@ -72,6 +73,8 @@ Cada espacio se configura como:
 Rotación en espacio compartido (⚠ propuesta):
 - Se elige un banner **por carga de página**, al azar y parejo entre los vigentes.
 - Cambio automático tipo carrusel cada ~10 s, con pausa al pasar el cursor o enfocar, y **sin movimiento automático** si el sistema pide `prefers-reduced-motion`.
+- ✅ (2026-12-06, pedido de Gonzalo) **Carrusel de verdad, no fundido:** los avisos se deslizan de costado; flechas a los costados (en computadora aparecen al pasar el cursor, en pantallas táctiles quedan siempre a la vista, más discretas); en el celular se desliza con el dedo (scroll nativo con "imán"); los puntos de arriba se tocan para ir directo a un aviso. Cada cambio reinicia los 10 s. Aplica a A, B, C, E y F; la nota patrocinada (D) sigue con fundido.
+- ✅ En celular los avisos van siempre **centrados** (son más angostos que la pantalla).
 - Cada clic se atribuye al banner que estaba visible.
 - La rotación ocurre en el navegador, porque la página es la misma para todos durante 5 minutos.
 
@@ -198,7 +201,7 @@ Las visitas dentro del panel, sin entrar a Google: lectores, páginas vistas, ti
 
 ## 12. Modelo de datos propuesto (tentativo)
 
-- `ad_slot_settings` — `slot` (A–E), `mode` (`exclusive`/`shared`), `max_items`.
+- `ad_slot_settings` — `slot` (A–F), `mode` (`exclusive`/`shared`), `max_items`.
 - `ad_banners` — `id`, `slot`, `advertiser_name`, `kind` (`static`/`gif`), `image_path`, `image_path_mobile`, `alt`, `destination_url`, `starts_at`, `ends_at`, `status` (`active`/`paused`), `created_by`, fechas de creación y edición.
 - `ad_click_daily` — `banner_id`, `day`, `clicks` (se suma con una función en la base).
 - Después: `ad_view_daily` con la misma forma.
