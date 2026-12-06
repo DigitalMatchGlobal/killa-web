@@ -24,6 +24,7 @@ export type GlossaryTerm =
   | "destacados"
   | "creatividad"
   | "textoAlternativo"
+  | "urlDestino"
   | "semaforo"
   | "lectores"
   | "paginasVistas"
@@ -109,6 +110,10 @@ export const GLOSSARY: Record<GlossaryTerm, { label: string; text: string }> = {
   semaforo: {
     label: "Semáforo",
     text: "Lectura interna: verde rinde más que el promedio del sitio, amarillo está en el promedio y rojo por debajo. No se le muestra al anunciante.",
+  },
+  urlDestino: {
+    label: "URL de destino",
+    text: "Adónde lleva el aviso. Al hacer clic, Killa TV le suma etiquetas UTM (killatv / display) para que el anunciante vea en su Google Analytics cuántas visitas le llegaron desde acá. Si la URL ya trae UTM propias se respetan; en redes y WhatsApp no se agregan porque no las leen.",
   },
   textoAlternativo: {
     label: "Texto alternativo",

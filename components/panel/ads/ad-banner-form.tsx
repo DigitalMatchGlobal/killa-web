@@ -13,6 +13,7 @@ import {
   type AdSize,
   type AdSlotId,
 } from "@/lib/ads/types";
+import { decideUtm } from "@/lib/ads/utm";
 
 import { InfoTip } from "./info-tip";
 import { SlotDiagram } from "./slot-diagram";
@@ -196,6 +197,8 @@ export function AdBannerForm({ initial }: { initial?: AdFormInitial }) {
   const [advertiser, setAdvertiser] = useState(initial?.advertiser ?? "");
   const [title, setTitle] = useState(initial?.title ?? "");
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
+  const [destination, setDestination] = useState(initial?.destination ?? "");
+  const [startsOn, setStartsOn] = useState(initial?.startsOn ?? isoDay(0));
   const [desktop, pickDesktop, clearDesktop] = usePickedImage();
   const [mobile, pickMobile, clearMobile] = usePickedImage();
   const [removeMobile, setRemoveMobile] = useState(false);
@@ -275,10 +278,24 @@ export function AdBannerForm({ initial }: { initial?: AdFormInitial }) {
             <span className={labelClass}>Anunciante</span>
             <input name="advertiser" required value={advertiser} onChange={(e) => setAdvertiser(e.target.value)} placeholder="Ferretería Los Cardones" className={inputClass} />
           </label>
-          <label className="flex flex-col gap-2">
-            <span className={labelClass}>URL de destino</span>
-            <input name="destination" required type="url" inputMode="url" defaultValue={initial?.destination} placeholder="https://wa.me/5493875… · https://instagram.com/…" className={inputClass} />
-          </label>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="ad-destination" className={clsx(labelClass, "flex items-center gap-1")}>
+              URL de destino <InfoTip term="urlDestino" />
+            </label>
+            <input
+              id="ad-destination"
+              name="destination"
+              required
+              type="url"
+              inputMode="url"
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
+              placeholder="https://wa.me/5493875… · https://instagram.com/…"
+              aria-describedby="ad-destination-utm"
+              className={inputClass}
+            />
+            <UtmPreview id="ad-destination-utm" destination={destination} advertiser={advertiser} slot={slot} startsOn={startsOn} />
+          </div>
           {slot === "D" ? (
             <>
               <label className="flex flex-col gap-2">
@@ -345,7 +362,7 @@ export function AdBannerForm({ initial }: { initial?: AdFormInitial }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2">
               <span className={labelClass}>Desde</span>
-              <input name="startsOn" type="date" required defaultValue={initial?.startsOn ?? isoDay(0)} className={inputClass} />
+              <input name="startsOn" type="date" required value={startsOn} onChange={(e) => setStartsOn(e.target.value)} className={inputClass} />
             </label>
             <label className="flex flex-col gap-2">
               <span className={labelClass}>Hasta</span>
@@ -409,5 +426,19 @@ export function AdBannerForm({ initial }: { initial?: AdFormInitial }) {
         </div>
       </aside>
     </form>
+  );
+}
+
+/** Debajo de la URL: cómo sale el clic. Sin texto si todavía no es una URL válida. */
+function UtmPreview({ id, destination, advertiser, slot, startsOn }: { id: string; destination: string; advertiser: string; slot: AdSlotId; startsOn: string }) {
+  const d = decideUtm(destination, { advertiser, slot, startsAt: `${startsOn || isoDay(0)}T12:00:00-03:00` });
+  if (d.kind === "invalid") return <p id={id} className="sr-only" />;
+  if (d.kind === "kept") return <p id={id} className="text-xs text-fg-faint">Con UTM propias: sale tal cual.</p>;
+  if (d.kind === "skipped") return <p id={id} className="text-xs text-fg-faint">Red social: sale sin UTM.</p>;
+  const query = d.url.slice(d.url.indexOf("utm_source") - 1);
+  return (
+    <p id={id} className="truncate font-mono text-[0.68rem] text-fg-faint" title={d.url}>
+      Sale con <span className="text-sand/80">{query}</span>
+    </p>
   );
 }
