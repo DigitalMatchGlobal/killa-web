@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   CalendarRange,
   CheckCircle2,
+  ChevronDown,
   LayoutTemplate,
   Plus,
   Ruler,
@@ -15,6 +16,7 @@ import { CampaignsList } from "@/components/panel/ads/campaigns-list";
 import { InfoTip } from "@/components/panel/ads/info-tip";
 import { DashboardView } from "@/components/panel/ads/dashboard-view";
 import { OccupancyView } from "@/components/panel/ads/occupancy-view";
+import { SlotOccupants } from "@/components/panel/ads/slot-occupants";
 import { SlotDiagram } from "@/components/panel/ads/slot-diagram";
 import { SpecsShare } from "@/components/panel/ads/specs-share";
 import { PanelHeader } from "@/components/panel/panel-header";
@@ -212,7 +214,8 @@ export default async function AdsPanelPage({
             {AD_SLOT_IDS.map((s) => {
               const spec = AD_SLOT_SPECS[s];
               const setting = settings.find((x) => x.slot === s);
-              const activeHere = banners.filter((b) => b.slot === s && b.lifecycle === "active").length;
+              const here = banners.filter((b) => b.slot === s);
+              const activeHere = here.filter((b) => b.lifecycle === "active").length;
               return (
                 <article key={s} className="card flex flex-col p-5">
                   <SlotDiagram slot={s} className="rounded-lg ring-1 ring-line" />
@@ -220,9 +223,12 @@ export default async function AdsPanelPage({
                     {s} · {spec.name}
                   </h3>
                   <p className="mt-1 text-sm text-fg-muted">{spec.where}</p>
-                  <p className="mt-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-fg-faint">
-                    {activeHere} activa{activeHere === 1 ? "" : "s"}
-                  </p>
+                  <div className="mt-4 border-t border-line pt-3">
+                    <p className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-fg-faint">
+                      En el aire · {activeHere} de {setting?.mode === "exclusive" ? 1 : (setting?.max_items ?? 3)}
+                    </p>
+                    <SlotOccupants slot={s} banners={here} />
+                  </div>
                   <form action={saveSlotSettingAction} className="mt-auto space-y-3 border-t border-line pt-4">
                     <input type="hidden" name="slot" value={s} />
                     <fieldset className="grid grid-cols-2 gap-2">
@@ -239,17 +245,20 @@ export default async function AdsPanelPage({
                     </fieldset>
                     <label className="flex items-center justify-between gap-3 text-sm text-fg-muted">
                       Máx. en rotación
-                      <select
-                        name="max_items"
-                        defaultValue={String(setting?.max_items ?? 3)}
-                        className="min-h-10 rounded-xl border border-line bg-midnight px-3 text-sm text-fg"
-                      >
-                        {[2, 3, 4, 5, 6].map((n) => (
-                          <option key={n} value={n}>
-                            {n}
-                          </option>
-                        ))}
-                      </select>
+                      <span className="relative">
+                        <select
+                          name="max_items"
+                          defaultValue={String(setting?.max_items ?? 3)}
+                          className="h-10 w-[4.5rem] appearance-none rounded-xl border border-line bg-midnight bg-none pl-4 pr-8 text-sm leading-none text-fg tabular-nums"
+                        >
+                          {[2, 3, 4, 5, 6].map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown size={15} aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-fg-faint" />
+                      </span>
                     </label>
                     <button type="submit" className="btn btn-ghost min-h-10 w-full text-sm">
                       Guardar
