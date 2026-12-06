@@ -210,12 +210,11 @@ export default async function AdsPanelPage({
         ) : null}
 
         {view === "espacios" ? (
-          <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <section className="mt-6 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
             {AD_SLOT_IDS.map((s) => {
               const spec = AD_SLOT_SPECS[s];
               const setting = settings.find((x) => x.slot === s);
               const here = banners.filter((b) => b.slot === s);
-              const activeHere = here.filter((b) => b.lifecycle === "active").length;
               return (
                 <article key={s} className="card flex flex-col p-5">
                   <SlotDiagram slot={s} className="rounded-lg ring-1 ring-line" />
@@ -223,12 +222,7 @@ export default async function AdsPanelPage({
                     {s} · {spec.name}
                   </h3>
                   <p className="mt-1 text-sm text-fg-muted">{spec.where}</p>
-                  <div className="mt-4 border-t border-line pt-3">
-                    <p className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-fg-faint">
-                      En el aire · {activeHere} de {setting?.mode === "exclusive" ? 1 : (setting?.max_items ?? 3)}
-                    </p>
-                    <SlotOccupants slot={s} banners={here} />
-                  </div>
+                  <SlotOccupants slot={s} banners={here} max={setting?.mode === "exclusive" ? 1 : (setting?.max_items ?? 3)} />
                   <form action={saveSlotSettingAction} className="mt-auto space-y-3 border-t border-line pt-4">
                     <input type="hidden" name="slot" value={s} />
                     <fieldset className="grid grid-cols-2 gap-2">
