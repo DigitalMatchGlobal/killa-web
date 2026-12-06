@@ -24,7 +24,14 @@ export type GlossaryTerm =
   | "destacados"
   | "creatividad"
   | "textoAlternativo"
-  | "semaforo";
+  | "semaforo"
+  | "lectores"
+  | "paginasVistas"
+  | "tiempoLectura"
+  | "canales"
+  | "ahora"
+  | "notasLeidas"
+  | "ciudades";
 
 export const GLOSSARY: Record<GlossaryTerm, { label: string; text: string }> = {
   impresiones: {
@@ -106,6 +113,34 @@ export const GLOSSARY: Record<GlossaryTerm, { label: string; text: string }> = {
   textoAlternativo: {
     label: "Texto alternativo",
     text: "Lo que dice el aviso, en texto. Lo leen los lectores de pantalla para personas ciegas y los buscadores.",
+  },
+  lectores: {
+    label: "Lectores",
+    text: "Personas distintas que entraron al sitio en el período (usuarios activos de Google Analytics). Una persona que entra varias veces cuenta una sola vez.",
+  },
+  paginasVistas: {
+    label: "Páginas vistas",
+    text: "Cada vez que se abrió una página del sitio: la portada, una sección o una nota. No incluye el panel.",
+  },
+  tiempoLectura: {
+    label: "Tiempo de lectura",
+    text: "Promedio por lector del tiempo con el sitio en primer plano en la pantalla. Si la pestaña queda abierta de fondo, no cuenta.",
+  },
+  canales: {
+    label: "De dónde llegan",
+    text: "Desde dónde abrieron el sitio. Directo: escribieron la dirección, usaron un favorito o la app no avisó de dónde venían (pasa con algunos enlaces de WhatsApp).",
+  },
+  ahora: {
+    label: "En este momento",
+    text: "Personas con el sitio abierto en los últimos 30 minutos.",
+  },
+  notasLeidas: {
+    label: "Notas más leídas",
+    text: "Las notas con más páginas vistas en el período. Sirve para ver qué temas interesan y dónde conviene ubicar avisos.",
+  },
+  ciudades: {
+    label: "Ciudades",
+    text: "Ciudad aproximada del lector según su conexión a internet. Es una estimación de Google: puede ubicar en Salta capital a quien navega con datos móviles desde el Valle.",
   },
 };
 

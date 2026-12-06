@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import type { AdBanner } from "@/lib/ads/types";
 import { formatArticleDate } from "@/lib/editorial/format";
 import { bylineLabel, type Article } from "@/lib/editorial/types";
+import { shareUrl } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import { MarkdownContent } from "./markdown-content";
 import { CopyLinkButton } from "./share-actions";
@@ -35,7 +36,7 @@ export function ArticleView({
   const showTower = !isPreview && towerAds.length > 0;
   const canonicalPath = `/tv/noticias/${article.slug}`;
   const canonicalUrl = `${site.url}${canonicalPath}`;
-  const encodedUrl = encodeURIComponent(canonicalUrl);
+  const share = (source: Parameters<typeof shareUrl>[1]) => encodeURIComponent(shareUrl(canonicalUrl, source));
   const publishedLabel = formatArticleDate(article.publishedAt);
   // `null` cuando la nota no lleva firma: no se renderiza el "Por", ni el
   // separador, ni se reserva altura. El espaciado queda igual que antes.
@@ -51,26 +52,26 @@ export function ArticleView({
   const redes = [
     {
       nombre: "WhatsApp",
-      href: `https://wa.me/?text=${encodedUrl}`,
+      href: `https://wa.me/?text=${share("whatsapp")}`,
       Icono: WhatsAppIcon,
       tinte:
         "border-emerald-400/45 bg-emerald-400/10 text-fg hover:border-emerald-400/70 hover:bg-emerald-400/15",
     },
     {
       nombre: "Facebook",
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${share("facebook")}`,
       Icono: FacebookIcon,
       tinte: "hover:border-blue-400/60 hover:text-blue-300",
     },
     {
       nombre: "X",
-      href: `https://x.com/intent/post?text=${encodeURIComponent(article.title)}&url=${encodedUrl}`,
+      href: `https://x.com/intent/post?text=${encodeURIComponent(article.title)}&url=${share("x")}`,
       Icono: XIcon,
       tinte: "hover:border-fg/50 hover:text-fg",
     },
     {
       nombre: "LinkedIn",
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${share("linkedin")}`,
       Icono: LinkedInIcon,
       tinte: "hover:border-sky-400/60 hover:text-sky-300",
     },
