@@ -56,6 +56,12 @@ function diagram(page: PDFPage, slot: AdSlotId, x: number, y: number, w: number)
   const r = (vx: number, vy: number, vw: number, vh: number, on = false) =>
     page.drawRectangle({ x: sx(vx), y: sy(vy + vh), width: (vw / 120) * w, height: (vh / 90) * h, color: on ? C.sand : C.block });
   page.drawRectangle({ x, y, width: w, height: h, color: C.paper, borderColor: C.line, borderWidth: 0.8 });
+  if (slot === "F") {
+    r(8, 6, 104, 5); r(8, 16, 70, 7);
+    for (const yy of [28, 33, 38, 72, 77, 82]) r(8, yy, 66, 2.5);
+    r(27, 44, 28, 23, true); r(86, 27, 26, 6);
+    return h;
+  }
   if (slot === "E") {
     r(8, 6, 104, 5); r(8, 16, 70, 7); r(8, 27, 70, 20);
     for (const yy of [52, 57, 62, 67, 72, 77]) r(8, yy, 66, 2.5);
@@ -130,16 +136,16 @@ export async function buildSpecsPdf(): Promise<Uint8Array> {
   y -= boxH + 18;
 
   // ---- espacios (grilla 2 columnas)
-  const gap = 12;
+  const gap = 10;
   const cardW = (W - 2 * M - gap) / 2;
-  const cardH = 162;
+  const cardH = 150;
   AD_SLOT_IDS.forEach((slot, i) => {
     const spec = AD_SLOT_SPECS[slot];
     const cx = M + (i % 2) * (cardW + gap);
     const cy = y - Math.floor(i / 2) * (cardH + gap);
     page.drawRectangle({ x: cx, y: cy - cardH, width: cardW, height: cardH, borderColor: C.line, borderWidth: 0.8, color: rgb(1, 1, 1) });
 
-    const dW = 92;
+    const dW = 80;
     diagram(page, slot, cx + 12, cy - 12 - dW * 0.75, dW);
     const tx = cx + 12 + dW + 12;
     const tw = cardW - (tx - cx) - 12;
@@ -181,23 +187,20 @@ export async function buildSpecsPdf(): Promise<Uint8Array> {
     wrap(note, regular, 7.5, cardW - 24).slice(0, 1).forEach((ln) => text(page, ln, cx + 12, cy - cardH + 14, regular, 7.5, C.faint));
   });
 
-  // celda vacía de la grilla (5 espacios en 2 columnas): checklist de entrega
+  // debajo de la grilla: checklist de entrega en una franja
   {
-    const cx = M + cardW + gap;
-    const cy = y - 2 * (cardH + gap);
-    page.drawRectangle({ x: cx, y: cy - cardH, width: cardW, height: cardH, color: C.paper, borderColor: C.line, borderWidth: 0.8 });
-    text(page, "Material a entregar", cx + 14, cy - 24, bold, 12.5);
-    const items = [
-      "Anunciante",
-      "URL de destino",
-      "Vigencia (desde / hasta)",
-      "Creatividades desktop y mobile",
-      "Texto alternativo",
-    ];
-    items.forEach((it, j) => {
-      const iy = cy - 44 - j * 21;
-      page.drawRectangle({ x: cx + 14, y: iy - 2, width: 9, height: 9, borderColor: C.cyan, borderWidth: 1 });
-      wrap(it, regular, 9, cardW - 46).slice(0, 1).forEach((ln) => text(page, ln, cx + 30, iy, regular, 9, C.ink));
+    const rows = Math.ceil(AD_SLOT_IDS.length / 2);
+    const top = y - rows * (cardH + gap);
+    const stripH = 38;
+    page.drawRectangle({ x: M, y: top - stripH, width: W - 2 * M, height: stripH, color: C.paper, borderColor: C.line, borderWidth: 0.8 });
+    text(page, "MATERIAL A ENTREGAR", M + 14, top - 14, bold, 7, C.faint);
+    const items = ["Anunciante", "URL de destino", "Vigencia (desde / hasta)", "Creatividades desktop y mobile", "Texto alternativo"];
+    let ix = M + 14;
+    items.forEach((it) => {
+      const iy = top - 29;
+      page.drawRectangle({ x: ix, y: iy - 1.5, width: 8, height: 8, borderColor: C.cyan, borderWidth: 1 });
+      text(page, it, ix + 12, iy, regular, 8, C.ink);
+      ix += 12 + regular.widthOfTextAtSize(it, 8) + 16;
     });
   }
 

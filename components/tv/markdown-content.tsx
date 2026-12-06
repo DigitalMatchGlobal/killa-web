@@ -1,7 +1,8 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { AD_BREAK_ATTR, remarkAdBreaks } from "@/lib/ads/in-article";
 import { cn } from "@/lib/utils";
 
 /**
@@ -13,9 +14,15 @@ import { cn } from "@/lib/utils";
 export function MarkdownContent({
   body,
   compact = false,
+  adBreak,
 }: {
   body: string;
   compact?: boolean;
+  /**
+   * Aviso entre párrafos (espacio F). Recibe 1 o 2: el primer hueco o el de
+   * las notas largas. Sin esto, el cuerpo sale sin huecos (vista previa).
+   */
+  adBreak?: (index: number) => ReactNode;
 }) {
   if (!body.trim()) {
     return <p className="text-fg-faint">El cuerpo de la nota está vacío.</p>;
@@ -29,8 +36,17 @@ export function MarkdownContent({
       )}
     >
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={adBreak ? [remarkGfm, remarkAdBreaks] : [remarkGfm]}
         components={{
+          // El único `div` que produce el Markdown es el hueco del aviso: el
+          // HTML crudo del editor no se interpreta (no hay `rehype-raw`).
+          div: (allProps) => {
+            const { node, ...props } = allProps;
+            void node;
+            const index = Number((props as Record<string, unknown>)[AD_BREAK_ATTR]);
+            if (!index) return <div {...props} />;
+            return adBreak ? <>{adBreak(index)}</> : null;
+          },
           h2: ({ className, ...props }) => (
             <h2
               className={cn(

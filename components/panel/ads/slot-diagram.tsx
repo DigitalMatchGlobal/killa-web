@@ -4,12 +4,30 @@ import type { AdSlotId } from "@/lib/ads/types";
 
 /**
  * Esquema de la página con el espacio resaltado, para que quien carga un aviso
- * vea DÓNDE va a salir sin tener que imaginarlo. Portada para A–D, nota para E.
+ * vea DÓNDE va a salir sin tener que imaginarlo. Portada para A–D, nota para E y F.
  */
 export function SlotDiagram({ slot, className }: { slot: AdSlotId; className?: string }) {
   const on = "fill-sand";
   const off = "fill-line";
   const text = "fill-fg-faint/40";
+
+  if (slot === "F") {
+    return (
+      <svg viewBox="0 0 120 90" className={clsx("w-full", className)} aria-hidden>
+        <rect x="0" y="0" width="120" height="90" rx="6" className="fill-midnight" />
+        <rect x="8" y="6" width="104" height="5" rx="1.5" className={off} />
+        <rect x="8" y="16" width="70" height="7" rx="1.5" className={text} />
+        {[28, 33, 38].map((y) => (
+          <rect key={y} x="8" y={y} width="66" height="2.5" rx="1" className={text} />
+        ))}
+        <rect x="27" y="44" width="28" height="23" rx="2" className={on} />
+        {[72, 77, 82].map((y) => (
+          <rect key={y} x="8" y={y} width="66" height="2.5" rx="1" className={text} />
+        ))}
+        <rect x="86" y="27" width="26" height="6" rx="1.5" className={off} />
+      </svg>
+    );
+  }
 
   if (slot === "E") {
     return (

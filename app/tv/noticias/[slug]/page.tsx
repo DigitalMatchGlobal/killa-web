@@ -107,7 +107,7 @@ export default async function TvNewsDetail({
       <TvPublicHeader categories={categories} activeCategory={article.category.slug} />
 
       <main>
-        <ArticleView article={article} towerAds={ads.E} adsGuide={adsDemoMode() === "guia"} />
+        <ArticleView article={article} towerAds={ads.E} inArticleAds={ads.F} adsGuide={adsDemoMode() === "guia"} />
         {related.items.length > 0 ? (
           <section className="border-t border-line bg-night/35">
             <div className="shell py-10 sm:py-14">

@@ -25,15 +25,19 @@ export function ArticleView({
   article,
   isPreview = false,
   towerAds = [],
+  inArticleAds = [],
   adsGuide = false,
 }: {
   article: Article;
   isPreview?: boolean;
   /** Espacio E (torre). La vista previa del panel nunca muestra publicidad. */
   towerAds?: AdBanner[];
+  /** Espacio F, entre los párrafos. */
+  inArticleAds?: AdBanner[];
   adsGuide?: boolean;
 }) {
   const showTower = !isPreview && towerAds.length > 0;
+  const showInArticle = !isPreview && inArticleAds.length > 0;
   const canonicalPath = `/tv/noticias/${article.slug}`;
   const canonicalUrl = `${site.url}${canonicalPath}`;
   const share = (source: Parameters<typeof shareUrl>[1]) => encodeURIComponent(shareUrl(canonicalUrl, source));
@@ -143,7 +147,25 @@ export function ArticleView({
           }
         >
           <div className="min-w-0 max-w-[68ch]">
-            <MarkdownContent body={article.body} />
+            <MarkdownContent
+              body={article.body}
+              adBreak={
+                showInArticle
+                  ? (index) => (
+                      <AdSlot
+                        slot="F"
+                        banners={inArticleAds}
+                        page="article"
+                        align="center"
+                        // El segundo hueco arranca en otro aviso que el primero.
+                        offset={index - 1}
+                        guide={adsGuide}
+                        className="my-10"
+                      />
+                    )
+                  : undefined
+              }
+            />
             {showTower ? (
               // Celular: la torre baja como 300×250 al final del cuerpo, antes de compartir.
               // `lg:hidden` es imprescindible: con `only` el AdSlot no esconde nada por su
