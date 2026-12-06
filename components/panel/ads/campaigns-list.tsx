@@ -42,7 +42,7 @@ function Status({ b }: { b: PanelAdBanner }) {
   );
 }
 
-function Thumb({ b, className }: { b: PanelAdBanner; className?: string }) {
+export function Thumb({ b, className }: { b: PanelAdBanner; className?: string }) {
   // La pieza se ve entera (contain), nunca recortada. Las franjas de 970×90 en un cuadro
   // chico quedan como una línea, así que se usa la versión mobile cuando existe: 320×100
   // para Cabecera y Entre secciones, 300×250 para la Torre (300×600 sería un palito).
