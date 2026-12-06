@@ -140,6 +140,16 @@ Sección nueva **"Publicidad"** dentro de `/tv/panel`, con el mismo estilo que N
 - ❓ Nico pidió un "cuadro analítico de la página y de los clics". ⚠ Propuesta: las **visitas** se ven en el tablero de la herramienta elegida y los **clics** en el panel propio. Si quiere todo en un solo lugar, hay que sumar horas.
 - Se debe instalar **antes** de poner banners, para tener datos desde el primer día.
 - Pendiente de la contraparte: verificar `killa.com.ar` en Google Search Console y enviar el sitemap (necesita la cuenta de Nico).
+- ✅ **Resuelto (2026-12-05/06):** Google Analytics 4 en producción (`G-CX29M00D3E`, cuenta de Killa), Search Console verificado y vinculado.
+
+### 8.1 Sección "Audiencia" del panel (`/tv/panel/audiencia`) — extra, se cotiza aparte
+
+Las visitas dentro del panel, sin entrar a Google: lectores, páginas vistas, tiempo de lectura y % desde el celular (7, 28 o 90 días, contra el período anterior), lectores por día, notas más leídas, de dónde llegan (WhatsApp, Facebook, Google, Directo, Instagram), dispositivo, ciudades, personas en el sitio ahora y una tarjeta de **alcance para anunciantes**.
+
+- **Datos:** API de datos de Google Analytics con el robot de DMG (rol Lector). Código en `lib/audience/`; caché de 1 h; sin dependencias nuevas.
+- **Variables (sólo Production):** `GA_PROPERTY_ID` (`567528123`), `GA_CLIENT_EMAIL`, `GA_PRIVATE_KEY`. Sin ellas la sección dice "Sin conexión con Google Analytics"; **nunca** muestra datos inventados en producción (los de ejemplo sólo existen en local).
+- **Origen de las visitas:** los botones de compartir de cada nota llevan `utm_source` (whatsapp, facebook, x, linkedin) para que esas visitas no caigan en "Directo". "Copiar enlace" queda limpio. La URL canónica no cambia.
+- **Límites honestos:** Analytics cuenta de menos (bloqueadores, Brave: 10–25 %) y los datos del día cierran al día siguiente. Las ciudades son estimadas por la conexión.
 
 ## 9. SEO y GEO
 
@@ -212,7 +222,7 @@ Sección nueva **"Publicidad"** dentro de `/tv/panel`, con el mismo estilo que N
 - Verificar en producción (no en preview) que la caché de la portada y la vista previa de WhatsApp no cambian.
 
 ## 15. Fuera de alcance (se cotiza aparte)
-Comentarios en las notas · espacio entre párrafos (F) hasta confirmarlo · conteo de vistas y reportes descargables · video propio más allá del link a YouTube · publicidad automática de Google (AdSense) en espacios vacíos · nuevos espacios o formatos pedidos después.
+Comentarios en las notas · espacio entre párrafos (F) hasta confirmarlo · sección Audiencia del panel (§8.1, hecha como propuesta) · conteo de vistas y reportes descargables · video propio más allá del link a YouTube · publicidad automática de Google (AdSense) en espacios vacíos · nuevos espacios o formatos pedidos después.
 
 ## 16. Riesgos técnicos
 - **Caché:** la portada y las notas se regeneran cada 5 minutos para todos; la rotación y la vigencia tienen que resolverse en el navegador.

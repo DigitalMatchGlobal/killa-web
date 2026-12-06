@@ -65,3 +65,19 @@ export function eventFromElement(el: Element, pathname: string): GaEvent | null 
 export function isWhatsappContact(href: string): boolean {
   return /^https?:\/\/wa\.me\/\d{8,}/i.test(href) || /^https?:\/\/api\.whatsapp\.com\/send\/?\?phone=\d{8,}/i.test(href);
 }
+
+/**
+ * URL de una nota para los botones de compartir, marcada con su origen
+ * (`utm_source`). Sin la marca, muchas visitas que llegan desde WhatsApp o
+ * Facebook aparecen en Analytics como "Directo": las apps no siempre avisan de
+ * dónde viene el clic. La página declara su URL canónica (sin la marca), así
+ * que para Google sigue siendo una sola dirección. "Copiar enlace" queda limpio
+ * a propósito: ese enlace se pega en cualquier lado.
+ */
+export function shareUrl(canonicalUrl: string, source: "whatsapp" | "facebook" | "x" | "linkedin") {
+  const url = new URL(canonicalUrl);
+  url.searchParams.set("utm_source", source);
+  url.searchParams.set("utm_medium", "social");
+  url.searchParams.set("utm_campaign", "compartir");
+  return url.toString();
+}

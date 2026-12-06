@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { gaId, isUntrackedPath, isWhatsappContact } from "@/lib/analytics";
+import { gaId, isUntrackedPath, isWhatsappContact, shareUrl } from "@/lib/analytics";
 import type { Article } from "@/lib/editorial/types";
 import { categoryDescription } from "@/lib/seo/sections";
 import { breadcrumbs, newsArticle, serializeJsonLd } from "@/lib/seo/structured-data";
@@ -29,6 +29,12 @@ describe("Google Analytics", () => {
     expect(isWhatsappContact("https://api.whatsapp.com/send?phone=5493868454000")).toBe(true);
     expect(isWhatsappContact("https://wa.me/?text=https%3A%2F%2Fkilla.com.ar")).toBe(false);
     expect(isWhatsappContact("https://instagram.com/killa")).toBe(false);
+  });
+  it("marca el origen en los enlaces de compartir", () => {
+    const url = new URL(shareUrl("https://killa.com.ar/tv/noticias/una-nota", "whatsapp"));
+    expect(url.pathname).toBe("/tv/noticias/una-nota");
+    expect(url.searchParams.get("utm_source")).toBe("whatsapp");
+    expect(url.searchParams.get("utm_medium")).toBe("social");
   });
 });
 
