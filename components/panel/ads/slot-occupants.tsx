@@ -28,9 +28,12 @@ export function SlotOccupants({ slot, banners, max }: { slot: AdSlotId; banners:
 
   if (live.length === 0 && !rest) {
     return (
-      <div className="mt-4 flex min-h-9 items-center justify-between border-t border-line pt-3">
-        {label}
-        <span className="text-xs text-fg-faint">Libre</span>
+      <div className="mt-4 border-t border-line pt-3">
+        {/* Misma caja que el <summary> de abajo: las tarjetas cerradas miden todas igual. */}
+        <div className="flex min-h-9 items-center justify-between">
+          {label}
+          <span className="text-xs text-fg-faint">Libre</span>
+        </div>
       </div>
     );
   }
