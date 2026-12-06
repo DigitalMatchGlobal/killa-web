@@ -4,6 +4,8 @@ import type { NextRequest } from "next/server";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
 
 import { deviceFromUserAgent, isCountableClick, normalizePage } from "@/lib/ads/clicks";
+import { isAdSlotId } from "@/lib/ads/types";
+import { withUtm } from "@/lib/ads/utm";
 
 /**
  * Clic en un banner: suma 1 y redirige (302) al destino guardado en la base.
@@ -16,6 +18,9 @@ import { deviceFromUserAgent, isCountableClick, normalizePage } from "@/lib/ads/
  *
  * ⚠ El límite por visitante vive en la memoria de cada instancia de Vercel:
  *   es un filtro razonable, no exacto. Si hiciera falta exactitud, va a la base.
+ *
+ * Al destino se le agregan las UTM de Killa TV (`lib/ads/utm.ts`) para que el
+ * anunciante vea en su Analytics las visitas que le llegan desde acá.
  */
 
 const WINDOW_MS = 30_000;
@@ -48,14 +53,26 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/tv/r/[id]">)
   const countable = isCountableClick(request.method, request.headers) && !seenRecently(visitor, Date.now());
 
   const supabase = createSupabasePublicClient();
-  const { data } = await supabase.rpc("register_ad_click", {
-    p_banner: id,
-    p_count: countable,
-    p_device: deviceFromUserAgent(request.headers.get("user-agent")),
-    p_page: normalizePage(request.nextUrl.searchParams.get("p")),
-  });
+  const [{ data }, { data: banner }] = await Promise.all([
+    supabase.rpc("register_ad_click", {
+      p_banner: id,
+      p_count: countable,
+      p_device: deviceFromUserAgent(request.headers.get("user-agent")),
+      p_page: normalizePage(request.nextUrl.searchParams.get("p")),
+    }),
+    supabase
+      .from("ad_banners")
+      .select("advertiser_name, slot, starts_at")
+      .eq("id", id)
+      .maybeSingle<{ advertiser_name: string; slot: string; starts_at: string }>(),
+  ]);
 
-  const target = typeof data === "string" && /^https?:\/\//i.test(data) ? data : null;
+  const raw = typeof data === "string" && /^https?:\/\//i.test(data) ? data : null;
+  // Sin los datos del banner (no debería pasar si el RPC devolvió destino) sale sin UTM.
+  const target =
+    raw && banner && isAdSlotId(banner.slot)
+      ? withUtm(raw, { advertiser: banner.advertiser_name, slot: banner.slot, startsAt: banner.starts_at })
+      : raw;
   // `Response.redirect` devuelve cabeceras inmutables: se arma a mano.
   return new Response(null, {
     status: 302,

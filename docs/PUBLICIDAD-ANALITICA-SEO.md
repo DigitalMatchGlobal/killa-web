@@ -124,6 +124,7 @@ Sección nueva **"Publicidad"** dentro de `/tv/panel`, con el mismo estilo que N
 ## 7. Registro de clics
 
 - El banner **no enlaza directo**: apunta a `/tv/r/[bannerId]`, que suma el clic y redirige (`302`) al destino guardado en la base. El destino nunca viaja en la URL, así que no hay redirección abierta.
+- **UTM automáticas (para el anunciante):** al redirigir, `/tv/r/` le suma al destino `utm_source=killatv`, `utm_medium=display`, `utm_campaign=<anunciante>-<año-mes de inicio>` y `utm_content=<espacio>` (`lib/ads/utm.ts`). Así el anunciante ve en su propio Google Analytics las visitas que le manda Killa TV, que es la prueba de valor para renovar. En la base se guarda la URL limpia. Si la URL ya trae alguna `utm_…` se respeta tal cual; a redes y mensajería (Instagram, Facebook, WhatsApp, TikTok, X, YouTube, LinkedIn, Telegram) no se les agregan porque no las muestran. El formulario muestra debajo de la URL cómo va a salir el clic.
 - Si el banner está pausado, vencido o no existe: redirige a `/tv` y **no cuenta**.
 - ✅ Nico pidió **filtros para que no cuenten bots**. Mínimo viable:
   - no contar si el `User-Agent` es de un bot o crawler conocido;
