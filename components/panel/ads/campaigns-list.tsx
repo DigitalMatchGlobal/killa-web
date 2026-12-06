@@ -43,11 +43,14 @@ function Status({ b }: { b: PanelAdBanner }) {
 }
 
 function Thumb({ b, className }: { b: PanelAdBanner; className?: string }) {
+  // La pieza se ve entera (contain), nunca recortada. Las franjas de 970×90 en un cuadro
+  // chico quedan como una línea, así que se usa la versión mobile cuando existe: 320×100
+  // para Cabecera y Entre secciones, 300×250 para la Torre (300×600 sería un palito).
+  const src = b.mobileImageUrl ?? b.imageUrl;
   return (
-    <span className={clsx("grid shrink-0 place-items-center overflow-hidden rounded-md bg-midnight ring-1 ring-line", className)}>
-      {/* object-cover: una franja de 970×90 en contain quedaría como una línea de 6 px. */}
+    <span className={clsx("relative block shrink-0 overflow-hidden rounded-md bg-midnight ring-1 ring-line", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- miniatura del panel, ya optimizada */}
-      <img src={b.imageUrl} alt="" loading="lazy" className={clsx("size-full", b.slot === "A" || b.slot === "C" ? "object-cover object-left" : "object-cover")} />
+      <img src={src} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-0.5" />
     </span>
   );
 }
@@ -144,7 +147,7 @@ export function CampaignsList({ banners }: { banners: PanelAdBanner[] }) {
               <tr key={b.id} className={clsx("border-b border-line/60 last:border-0 hover:bg-surface/40", b.lifecycle === "expired" && "opacity-60")}>
                 <td className="py-2 pl-4 pr-2">
                   <Link href={`/tv/panel/comercial/${b.id}`} className="flex items-center gap-3">
-                    <Thumb b={b} className="h-10 w-16" />
+                    <Thumb b={b} className="h-12 w-20" />
                     <span className="min-w-0">
                       <span className="block truncate font-semibold hover:text-sand">{b.advertiser_name}</span>
                       {b.title ? <span className="block max-w-[16rem] truncate text-xs text-fg-faint">{b.title}</span> : null}
@@ -186,7 +189,7 @@ export function CampaignsList({ banners }: { banners: PanelAdBanner[] }) {
           return (
             <li key={b.id} className={clsx("flex items-center gap-3 py-3 pl-3 pr-1", b.lifecycle === "expired" && "opacity-60")}>
               <Link href={`/tv/panel/comercial/${b.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                <Thumb b={b} className="h-11 w-16" />
+                <Thumb b={b} className="h-12 w-20" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{b.advertiser_name}</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-muted">

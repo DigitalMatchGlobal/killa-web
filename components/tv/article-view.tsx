@@ -146,6 +146,8 @@ export function ArticleView({
             <MarkdownContent body={article.body} />
             {showTower ? (
               // Celular: la torre baja como 300×250 al final del cuerpo, antes de compartir.
+              // `lg:hidden` es imprescindible: con `only` el AdSlot no esconde nada por su
+              // cuenta, y sin esto en computadora la torre salía dos veces (al costado y acá).
               <AdSlot
                 slot="E"
                 banners={towerAds}
@@ -153,7 +155,7 @@ export function ArticleView({
                 page="article"
                 breakpoint="lg"
                 guide={adsGuide}
-                className="mt-10 border-t border-line pt-8"
+                className="mt-10 border-t border-line pt-8 lg:hidden"
               />
             ) : null}
           </div>
