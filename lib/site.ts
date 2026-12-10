@@ -91,7 +91,8 @@ export const offices = [
     province: "Jujuy",
     alias: "KILLA.LIBERTADOR",
     address: "Ramírez de Velazco 2884, Mza. 90, Lote 23",
-    phone: "Teléfono pendiente",
+    phone: "3886 699-466",
+    phoneHref: "tel:+543886699466",
     hours: "Lun–Vie 9–13 y 18–22",
   },
 ] as const;

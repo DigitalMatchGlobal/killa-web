@@ -30,7 +30,7 @@ export function Coverage() {
             <br />Una red que los conecta.
           </h2>
           <p className="mt-5 text-fg-muted">
-            Agrupamos la cobertura como Killa presta el servicio: Ramal Norte y
+            Agrupamos la cobertura como Killa presta el servicio: Ramal Las Yungas y
             Valles Calchaquíes. Seleccioná una zona para explorar sus localidades.
           </p>
         </header>

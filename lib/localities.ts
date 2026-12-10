@@ -33,7 +33,7 @@ export type LocalityDetail = {
   id: string;
   name: string;
   nodeId: string;
-  /** Corredor operativo (Ramal Norte / Valles Calchaquíes). */
+  /** Corredor operativo (Ramal Las Yungas / Valles Calchaquíes). */
   corridor: string;
   /** Provincia real de la localidad. */
   province: string;
