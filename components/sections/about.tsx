@@ -43,7 +43,7 @@ const stats = [
     label: "localidades con cobertura",
     detail: "Del interior a la ruta.",
     items: [
-      "Ramal Norte: Yuto, Caimancito y Libertador Gral. San Martín",
+      "Ramal Las Yungas: Yuto, Caimancito, Calilegua y Libertador Gral. San Martín",
       "Valles Calchaquíes: de La Poma a San José, sobre la RN 40",
     ],
   },

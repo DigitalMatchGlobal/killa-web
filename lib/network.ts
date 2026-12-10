@@ -72,8 +72,8 @@ export const nodeById = new Map(nodes.map((node) => [node.id, node]));
 export const coverage = [
   {
     province: "Jujuy",
-    detail: "Ramal norte",
-    towns: ["Libertador Gral. San Martín", "Caimancito", "Yuto"],
+    detail: "Ramal Las Yungas",
+    towns: ["Libertador Gral. San Martín", "Calilegua", "Caimancito", "Yuto"],
   },
   {
     province: "Salta",
@@ -114,10 +114,10 @@ export const serviceZones = [
   {
     id: "ramal-norte",
     accent: "cyan",
-    name: "Ramal Norte",
+    name: "Ramal Las Yungas",
     province: "Jujuy",
-    summary: "Yuto, Caimancito y Libertador",
-    towns: ["Yuto", "Caimancito", "Libertador Gral. San Martín"],
+    summary: "Yuto, Caimancito, Calilegua y Libertador",
+    towns: ["Yuto", "Caimancito", "Calilegua", "Libertador Gral. San Martín"],
     nodeIds: ["libertador", "caimancito", "yuto"],
   },
   {
@@ -178,6 +178,7 @@ export const coverageLocalities = [
   { id: "yuto", name: "Yuto", nodeId: "yuto", zoneId: "ramal-norte", supportOffice: "Yuto" },
   { id: "caimancito", name: "Caimancito", nodeId: "caimancito", zoneId: "ramal-norte", supportOffice: "Caimancito" },
   { id: "libertador", name: "Libertador G. S. M.", nodeId: "libertador", zoneId: "ramal-norte", supportOffice: "Libertador Gral. San Martín", aliases: ["Libertador General San Martín", "Libertador Gral. San Martín"] },
+  { id: "calilegua", name: "Calilegua", nodeId: "libertador", zoneId: "ramal-norte", supportOffice: "Libertador Gral. San Martín" },
   { id: "lapoma", name: "La Poma", nodeId: "lapoma", zoneId: "valles-calchaquies", supportOffice: "Cachi" },
   { id: "payogasta", name: "Payogasta", nodeId: "payogasta", zoneId: "valles-calchaquies", supportOffice: "Cachi" },
   { id: "cachi", name: "Cachi", nodeId: "cachi", zoneId: "valles-calchaquies", supportOffice: "Cachi" },
